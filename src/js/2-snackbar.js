@@ -4,7 +4,7 @@ import iziToast from "izitoast";
 import "izitoast/dist/css/iziToast.min.css";
 
 const form = document.querySelector(`form`)
-form.addEventListener('submit', () => {
+form.addEventListener('submit', (event) => {
   event.preventDefault()
 
   const delay = document.querySelector('input[name="delay"]').value;
@@ -22,22 +22,22 @@ form.addEventListener('submit', () => {
   const promise = new Promise((resolve, reject) => {
     setTimeout(() => {
       if (isSuccess) {
-        resolve("Success! Value passed to resolve function");
+        resolve(delay);
       } else {
-        reject("Error! Error passed to reject function");
+        reject(delay);
       }
     }, delay);
   });
 
   promise
-    .then(value => 
+    .then(delay => 
       iziToast.success({
         message: `✅ Fulfilled promise in ${delay}ms`,
         position: 'topRight',
       })
     // console.log(value)
     ) 
-    .catch(error => 
+    .catch(delay => 
      iziToast.error({
         message: `❌ Rejected promise in ${delay}ms`,
         position: 'topRight',
